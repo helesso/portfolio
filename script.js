@@ -23,7 +23,7 @@ const skills = {
         throw new Error('Неверный формат данных');
       }
       this.data = items;
-      this.sortKey = null;
+      this.sortMode = null;
       this.generateList(skillList);
       statusText.hidden = true;
       for (const button of buttons) button.disabled = false;
@@ -51,17 +51,22 @@ const skills = {
       list.append(term, bar);
     });
   },
-  sortKey: null,
+  sortMode: null,
+  ascending: true,
 
   sortList(key) {
-    if (key === this.sortKey) {
+    if (key === this.sortMode) {
       this.data.reverse();
+      this.ascending = !this.ascending;
+      console.debug('Инвертировали порядок сортировки');
     } else {
       const compare = key === 'name'
         ? (a, b) => a.name.localeCompare(b.name, 'en')
         : (a, b) => b.level - a.level;
       this.data.sort(compare);
-      this.sortKey = key;
+      this.sortMode = key;
+      this.ascending = key === 'name';
+      console.debug(key === 'name' ? 'Сортировка по названию' : 'Сортировка по уровню');
     }
     this.generateList(skillList);
   }
@@ -73,7 +78,12 @@ actions.addEventListener('click', event => {
   if (!button || button.disabled) return;
   skills.sortList(button.dataset.sort);
   for (const item of actions.querySelectorAll('button')) {
-    item.setAttribute('aria-pressed', String(item === button));
+    const active = item === button;
+    item.setAttribute('aria-pressed', String(active));
+    const direction = skills.ascending ? 'по возрастанию' : 'по убыванию';
+    item.setAttribute('aria-label', active ? `${item.textContent}, ${direction}` : item.textContent);
+    if (active) item.dataset.direction = skills.ascending ? 'up' : 'down';
+    else delete item.dataset.direction;
   }
 });
 
