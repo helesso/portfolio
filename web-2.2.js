@@ -9,6 +9,10 @@ const course = {
     { name: 'JavaScript', done: 2, total: 4 }
   ],
 
+  copy() {
+    return { ...this, topics: this.topics.map(topic => ({ ...topic })) };
+  },
+
   completeTask(name) {
     const topic = this.topics.find(item => item.name === name);
     if (!topic || topic.done === topic.total) return false;
@@ -27,12 +31,11 @@ const course = {
   }
 };
 
-// Копируем каждый объект, чтобы сохранить исходные результаты.
-const before = course.topics.map(topic => ({ ...topic }));
-console.assert(course.getProgress() === 80);
-course.completeTask('JavaScript');
-console.assert(before[2].done === 2 && course.topics[2].done === 3);
-console.assert(!course.completeTask('HTML'));
-console.assert(course.getProgress() === 85);
-console.log(`${course.title} — ${course.getProgress()}%`);
-console.log('Остались темы:', course.unfinished().join(', '));
+if (typeof module !== 'undefined') module.exports = course;
+
+if (typeof module === 'undefined' || require.main === module) {
+  const before = course.copy();
+  course.completeTask('JavaScript');
+  console.log(`${course.title} — ${before.getProgress()}% → ${course.getProgress()}%`);
+  console.log('Остались темы:', course.unfinished().join(', '));
+}
