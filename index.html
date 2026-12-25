@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дмитрий — веб-разработчик</title>
+  <meta name="description" content="Учебное портфолио Дмитрия. Вёрстка на HTML и CSS, программирование на Python и C++, увлечения и контакты.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="main-header container">
+    <div class="main-header-wrap">
+      <img class="main-logo" src="img/logo.svg" width="60" height="60" alt="Логотип в виде угловых скобок">
+      <button class="nav-btn" type="button" aria-expanded="true" aria-controls="menu">
+        <span class="visually-hidden">Закрыть меню</span>
+      </button>
+    </div>
+    <nav class="main-nav" id="menu">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#interests">Интересы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div>
+        <h1>Дмитрий</h1>
+        <p class="subtitle">Веб-разработчик</p>
+      </div>
+      <img class="avatar" src="img/avatar.svg" width="400" height="400" alt="Аватар Дмитрия в очках и синей толстовке">
+    </section>
+    <section class="about" id="about">
+      <h2>Пара слов обо мне</h2>
+      <div class="text-wrapper">
+        <p>Привет! 👋</p>
+        <p>Я Дмитрий. Изучаю веб-разработку в Мытищинском филиале МГТУ им. Н. Э. Баумана. Этот сайт — мой проект за первый семестр.</p>
+        <p>Начал с простой HTML-страницы. Затем добавил стили, разложил блоки с помощью Flexbox и настроил вёрстку для телефонов и планшетов.</p>
+        <p>Больше всего мне понравилось работать с меню. На большом экране все ссылки помещаются в строку, а на телефоне их можно свернуть одной кнопкой.</p>
+      </div>
+    </section>
+    <section class="skills" id="skills">
+      <div class="skills-head">
+        <h2>Мои навыки</h2>
+        <div class="sort">
+          <span>Сортировать</span>
+          <div class="actions">
+            <button type="button" data-sort="name">по названию</button>
+            <button type="button" data-sort="level">по уровню</button>
+          </div>
+        </div>
+      </div>
+      <dl class="skill-list">
+        <dt class="skill-item skill-item_html5">HTML</dt>
+        <dd class="skill-level"><div style="width: 85%">85%</div></dd>
+        <dt class="skill-item skill-item_css3">CSS</dt>
+        <dd class="skill-level"><div style="width: 75%">75%</div></dd>
+        <dt class="skill-item skill-item_python">Python</dt>
+        <dd class="skill-level"><div style="width: 65%">65%</div></dd>
+        <dt class="skill-item skill-item_cplusplus">C++</dt>
+        <dd class="skill-level"><div style="width: 45%">45%</div></dd>
+      </dl>
+    </section>
+    <section class="interests" id="interests">
+      <h2>Мои интересы</h2>
+      <div class="text-wrapper">
+        <p>Мне интересно, как устроена графика в браузере. Логотип и портрет для этой страницы собраны из простых фигур в SVG.</p>
+        <p>Ещё люблю решать задачи на Python и C++. Одну задачу часто пишу на обоих языках, чтобы сравнить решения.</p>
+      </div>
+    </section>
+    <section class="contacts" id="contacts">
+      <h2>Мои контакты</h2>
+      <ul class="contact">
+        <li><a class="contact-link contact-link_phone" href="tel:+70000000000">+7 000 000-00-00</a></li>
+        <li><a class="contact-link contact-link_mail" href="mailto:dima@example.com">dima@example.com</a></li>
+      </ul>
+      <ul class="social">
+        <li><a class="social-link social-link_github" href="https://github.com/"><span class="visually-hidden">GitHub</span></a></li>
+        <li><a class="social-link social-link_gitlab" href="https://gitlab.com/"><span class="visually-hidden">GitLab</span></a></li>
+        <li><a class="social-link social-link_instagram" href="https://www.instagram.com/"><span class="visually-hidden">Instagram</span></a></li>
+        <li><a class="social-link social-link_telegram" href="https://telegram.org/"><span class="visually-hidden">Telegram</span></a></li>
+        <li><a class="social-link social-link_vk" href="https://vk.com/"><span class="visually-hidden">VK</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="main-footer">
+    <p class="container">© 2026 Дмитрий</p>
+  </footer>
+</body>
+</html>
