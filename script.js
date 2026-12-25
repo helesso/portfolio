@@ -118,6 +118,14 @@ menu.nav.addEventListener('click', event => {
   if (event.target.closest('a')) menu.close();
 });
 
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !matchMedia('(max-width: 650px)').matches) return;
+  if (menu.toggle.getAttribute('aria-expanded') === 'true') {
+    menu.close();
+    menu.toggle.focus();
+  }
+});
+
 const themeSwitch = document.querySelector('.switch-checkbox');
 
 function applyTheme(light) {
