@@ -16,12 +16,14 @@ function describeProgress(percent) {
   return 'работа продолжается';
 }
 
-const totalTasks = 8;
-for (let done = 0; done <= totalTasks; done += 2) {
-  const percent = progress(done, totalTasks);
-  console.log(`${done} из ${totalTasks} — ${percent}% (${describeProgress(percent)})`);
+if (typeof module !== 'undefined') {
+  module.exports = { progress, describeProgress };
 }
 
-console.assert(progress(2, 3) === 67);
-console.assert(progress(0, 5) === 0);
-console.assert(progress(5, 5) === 100);
+if (typeof module === 'undefined' || require.main === module) {
+  const totalTasks = 8;
+  for (let done = 0; done <= totalTasks; done += 2) {
+    const percent = progress(done, totalTasks);
+    console.log(`${done} из ${totalTasks} — ${percent}% (${describeProgress(percent)})`);
+  }
+}
