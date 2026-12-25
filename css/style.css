@@ -116,10 +116,6 @@ button:active, a:active { opacity: .7; }
 }
 .skill-level div { height: 14px; background: var(--accent); border-radius: 8px; }
 .main-footer { color: var(--paper); background: var(--footer); }
-.skill-item_html5 { background-image: url('../img/html5.svg'); }
-.skill-item_css3 { background-image: url('../img/css3.svg'); }
-.skill-item_python { background-image: url('../img/python.svg'); }
-.skill-item_cplusplus { background-image: url('../img/cplusplus.svg'); }
 .social-link_github { background-image: url('../img/github.svg'); }
 .social-link_gitlab { background-image: url('../img/gitlab.svg'); }
 .social-link_instagram { background-image: url('../img/instagram.svg'); }
