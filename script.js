@@ -41,39 +41,62 @@ const skills = {
       bar.append(fill);
       list.append(term, bar);
     });
+  },
+  sortKey: null,
+
+  sortList(key) {
+    if (key === this.sortKey) {
+      this.data.reverse();
+    } else {
+      const compare = key === 'name'
+        ? (a, b) => a.name.localeCompare(b.name, 'en')
+        : (a, b) => b.level - a.level;
+      this.data.sort(compare);
+      this.sortKey = key;
+    }
+    this.generateList(skillList);
   }
 };
 
+const actions = document.querySelector('.actions');
+actions.addEventListener('click', event => {
+  const button = event.target.closest('button[data-sort]');
+  if (!button || button.disabled) return;
+  skills.sortList(button.dataset.sort);
+  for (const item of actions.querySelectorAll('button')) {
+    item.setAttribute('aria-pressed', String(item === button));
+  }
+});
+
+const menu = {
+  nav: document.querySelector('.main-nav'),
+  toggle: document.querySelector('.nav-btn'),
+
+  setOpen(open) {
+    this.nav.classList.toggle('main-nav_closed', !open);
+    this.toggle.setAttribute('aria-expanded', String(open));
+    this.toggle.querySelector('span').textContent = open ? 'Закрыть меню' : 'Открыть меню';
+  },
+
+  open() {
+    this.setOpen(true);
+  },
+
+  close() {
+    this.setOpen(false);
+  }
+};
+
+menu.close();
+menu.toggle.addEventListener('click', () => {
+  if (menu.nav.classList.contains('main-nav_closed')) {
+    menu.open();
+  } else {
+    menu.close();
+  }
+});
+menu.nav.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.close();
+});
+
 skills.generateList(skillList);
-
-const toggle = document.querySelector('.nav-btn');
-const menu = document.querySelector('.main-nav');
-
-function showMenu(open) {
-  menu.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.querySelector('span').textContent = open ? 'Закрыть меню' : 'Открыть меню';
-}
-
-toggle.addEventListener('click', () => showMenu(menu.hidden));
-matchMedia('(max-width: 650px)').addEventListener('change', () => showMenu(true));
-
-// При сортировке перемещаем название и шкалу навыка вместе.
-const list = document.querySelector('.skill-list');
-const buttons = document.querySelectorAll('[data-sort]');
-const rows = Array.from(list.querySelectorAll('dt'), term => ({
-  term,
-  bar: term.nextElementSibling,
-  name: term.textContent,
-  level: parseInt(term.nextElementSibling.textContent, 10)
-}));
-
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    rows.sort((a, b) => button.dataset.sort === 'name'
-      ? a.name.localeCompare(b.name, 'en')
-      : b.level - a.level);
-    for (const skill of rows) list.append(skill.term, skill.bar);
-    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-  });
-}
