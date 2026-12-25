@@ -11,8 +11,10 @@ const skills = {
     const buttons = actions.querySelectorAll('button');
     for (const button of buttons) button.disabled = true;
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(path);
+      const response = await fetch(path, { signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const items = await response.json();
       if (!Array.isArray(items) || !items.length || !items.every(item =>
@@ -27,12 +29,15 @@ const skills = {
       this.generateList(skillList);
       statusText.hidden = true;
       for (const button of buttons) button.disabled = false;
-    } catch {
-      statusText.textContent = 'Не удалось загрузить навыки. Проверьте подключение и повторите попытку.';
+    } catch (error) {
+      statusText.textContent = error.name === 'AbortError'
+        ? 'Сервер долго не отвечает. Повторите попытку.'
+        : 'Не удалось загрузить навыки. Проверьте подключение и повторите попытку.';
       retry.hidden = false;
+    } finally {
+      clearTimeout(timer);
     }
   },
-
 
   generateList(list) {
     list.replaceChildren();
