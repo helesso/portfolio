@@ -148,6 +148,13 @@ themeSwitch.addEventListener('change', () => {
   }
 });
 
+// Событие storage приходит в остальные вкладки с тем же сайтом.
+window.addEventListener('storage', event => {
+  if (event.key === 'theme' || event.key === null) {
+    applyTheme(event.newValue !== 'dark');
+  }
+});
+
 const retry = document.querySelector('.retry');
 const statusText = document.querySelector('.load-status');
 retry.addEventListener('click', () => skills.getData('skills.json'));
