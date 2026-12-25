@@ -100,3 +100,25 @@ menu.nav.addEventListener('click', event => {
 });
 
 skills.generateList(skillList);
+
+const themeSwitch = document.querySelector('.switch-checkbox');
+
+function applyTheme(light) {
+  document.body.classList.toggle('dark-theme', !light);
+  themeSwitch.checked = light;
+}
+
+try {
+  applyTheme(localStorage.getItem('theme') !== 'dark');
+} catch {
+  applyTheme(true);
+}
+
+themeSwitch.addEventListener('change', () => {
+  applyTheme(themeSwitch.checked);
+  try {
+    localStorage.setItem('theme', themeSwitch.checked ? 'light' : 'dark');
+  } catch {
+    // Если браузер запретил хранилище, тема действует до перезагрузки.
+  }
+});

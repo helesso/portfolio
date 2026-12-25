@@ -1,3 +1,63 @@
 @media screen and (max-width: 650px) {
   .main-nav_closed { display: none; }
 }
+
+.dark-theme {
+  color-scheme: dark;
+  --paper: #172229;
+  --ink: #e0e9ed;
+  --accent: #52ddcc;
+  --deep: #75ecdf;
+  --footer: #0c151b;
+}
+.dark-theme .social-link { background-color: #d3dcdf; }
+.dark-theme .social-link:hover { background-color: var(--accent); }
+.dark-theme .contact-link_phone { background-image: url('phone-light.svg'); }
+.dark-theme .contact-link_mail { background-image: url('mail-light.svg'); }
+
+.switch {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 34px;
+  z-index: 1;
+}
+.switch-checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background: #abb9be;
+  cursor: pointer;
+}
+.switch-slider::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: white url('moon.svg') center / 24px no-repeat;
+  transition: transform .25s;
+}
+.switch-checkbox:focus-visible + .switch-slider {
+  outline: 3px solid var(--deep);
+  outline-offset: 5px;
+}
+.switch-checkbox:checked + .switch-slider::before {
+  transform: translateX(24px);
+  background-image: url('sun.svg');
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch-slider::before { transition: none; }
+}
