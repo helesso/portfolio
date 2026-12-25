@@ -49,11 +49,13 @@
         <div class="sort">
           <span>Сортировать</span>
           <div class="actions">
-            <button type="button" data-sort="name">по названию</button>
-            <button type="button" data-sort="level">по уровню</button>
+            <button type="button" disabled data-sort="name">по названию</button>
+            <button type="button" disabled data-sort="level">по уровню</button>
           </div>
         </div>
       </div>
+      <p class="load-status" role="status">Загружаем навыки…</p>
+      <button class="retry" type="button" hidden>Попробовать ещё раз</button>
       <dl class="skill-list"></dl>
     </section>
     <section class="interests" id="interests">

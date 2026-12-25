@@ -1,0 +1,22 @@
+[
+  {
+    "name": "HTML",
+    "level": 85,
+    "icon": "html5.svg"
+  },
+  {
+    "name": "CSS",
+    "level": 75,
+    "icon": "css3.svg"
+  },
+  {
+    "name": "Python",
+    "level": 65,
+    "icon": "python.svg"
+  },
+  {
+    "name": "C++",
+    "level": 45,
+    "icon": "cplusplus.svg"
+  }
+]

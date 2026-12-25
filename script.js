@@ -2,28 +2,37 @@
 
 const skillList = document.querySelector('.skill-list');
 const skills = {
-  data: [
-    {
-      "name": "HTML",
-      "level": 85,
-      "icon": "html5.svg"
-    },
-    {
-      "name": "CSS",
-      "level": 75,
-      "icon": "css3.svg"
-    },
-    {
-      "name": "Python",
-      "level": 65,
-      "icon": "python.svg"
-    },
-    {
-      "name": "C++",
-      "level": 45,
-      "icon": "cplusplus.svg"
+  data: [],
+
+  async getData(path) {
+    retry.hidden = true;
+    statusText.textContent = 'Загружаем навыки…';
+    statusText.hidden = false;
+    const buttons = actions.querySelectorAll('button');
+    for (const button of buttons) button.disabled = true;
+
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const items = await response.json();
+      if (!Array.isArray(items) || !items.length || !items.every(item =>
+        typeof item?.name === 'string' && item.name.trim() &&
+        Number.isFinite(item.level) && item.level >= 0 && item.level <= 100 &&
+        typeof item.icon === 'string' && /^[a-z0-9_-]+[.]svg$/i.test(item.icon)
+      )) {
+        throw new Error('Неверный формат данных');
+      }
+      this.data = items;
+      this.sortKey = null;
+      this.generateList(skillList);
+      statusText.hidden = true;
+      for (const button of buttons) button.disabled = false;
+    } catch {
+      statusText.textContent = 'Не удалось загрузить навыки. Проверьте подключение и повторите попытку.';
+      retry.hidden = false;
     }
-  ],
+  },
+
 
   generateList(list) {
     list.replaceChildren();
@@ -99,8 +108,6 @@ menu.nav.addEventListener('click', event => {
   if (event.target.closest('a')) menu.close();
 });
 
-skills.generateList(skillList);
-
 const themeSwitch = document.querySelector('.switch-checkbox');
 
 function applyTheme(light) {
@@ -122,3 +129,8 @@ themeSwitch.addEventListener('change', () => {
     // Если браузер запретил хранилище, тема действует до перезагрузки.
   }
 });
+
+const retry = document.querySelector('.retry');
+const statusText = document.querySelector('.load-status');
+retry.addEventListener('click', () => skills.getData('skills.json'));
+skills.getData('skills.json');

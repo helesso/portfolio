@@ -61,3 +61,6 @@
 @media (prefers-reduced-motion: reduce) {
   .switch-slider::before { transition: none; }
 }
+
+.actions button:disabled { opacity: .5; cursor: not-allowed; }
+.retry { margin-top: 16px; }
